@@ -1,6 +1,6 @@
 {
   "name": "sample-erc20",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "author": "Haitham DAWOUD",
   "scripts": {
     "compile": "truffle compile",
