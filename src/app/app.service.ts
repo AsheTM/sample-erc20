@@ -129,5 +129,3 @@ export class AppService {
   }
 
 }
-// presencesoft-aura-token-write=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
-// presencesoft-aura-token-read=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
