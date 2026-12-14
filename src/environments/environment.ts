@@ -2,7 +2,7 @@
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-import { TEnvironment } from "./enviroment.type";
+import { TEnvironment } from "./environment.type";
 
 import abi from '../assets/abi.json';
 

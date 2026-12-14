@@ -1,4 +1,4 @@
-import { TEnvironment } from "./enviroment.type";
+import { TEnvironment } from "./environment.type";
 
 import abi from '../assets/abi.json';
 
