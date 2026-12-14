@@ -4,7 +4,7 @@ import abi from '../assets/abi.json';
 
 
 export const environment: TEnvironment = {
-  production: false,
+  production: true,
   configuration: {
     core: {
       chainId: 5
