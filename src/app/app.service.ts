@@ -18,9 +18,8 @@ import {
 } from 'rxjs';
 import {
   distinctUntilChanged,
-  filter,
+  finalize,
   switchMap,
-  take,
   tap
 }from 'rxjs/operators';
 
@@ -115,17 +114,15 @@ export class AppService {
   }
 
   getSomeTokens(): void {
-    this._isTransactionPendingApp.pipe(
-      filter((isTransactionPending: ETransactionStatus) => isTransactionPending === ETransactionStatus.PENDING),
-      switchMap((_: ETransactionStatus) => this._sharedContractService.getSomeTokens(this.tokenApp)),
+    this._isTransactionPendingApp.next(ETransactionStatus.PENDING);
+    this._sharedContractService.getSomeTokens(this.tokenApp).pipe(
       tap((_: any) => this._isTransactionPendingApp.next(ETransactionStatus.PROCCESSING)),
       switchMap((trx: any) => trx.wait()),
-      take(1)
+      finalize(() => this._isTransactionPendingApp.next(ETransactionStatus.READY))
     ).subscribe({
-      complete: () => this._isTransactionPendingApp.next(ETransactionStatus.READY),
+      error: console.error,
       next: console.warn
     });
-    this._isTransactionPendingApp.next(ETransactionStatus.PENDING);
   }
 
 }
