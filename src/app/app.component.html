@@ -69,13 +69,13 @@
   </ng-container>
 
   <ng-template #InappropriateNetworkTemplate>
-    <h3>Only Goerli network is supported!</h3>
+    <h3>Only Sepolia network is supported!</h3>
   </ng-template>
 
   <ng-template #LaunchPadTemplate>
     <ng-container *ngIf="{
       account: account$ | async,
-      balance: balance$ | async | currency:'GoerliETH':'code':'1.2-10':'fr-FR',
+      balance: balance$ | async | currency:'SepoliaETH':'code':'1.2-10':'fr-FR',
       balanceOf: balanceOf$ | async | currency:' ':'code':'1.2-10':'fr-FR',
       gasFee: gasFee$ | async | currency:'Gwei':'code':'1.2-10':'fr-FR',
       symbol: symbol$ | async
