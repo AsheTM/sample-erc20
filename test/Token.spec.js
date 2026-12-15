@@ -72,4 +72,13 @@ contract(Token, async ([account0, account1]) => {
 
         assert.equal(allowance, 0);
     });
+
+    it('should revert a transfer to the zero address', async () => {
+        try {
+            await tokenInstance.transfer('0x0000000000000000000000000000000000000000', 1, { from: founderAccount });
+            assert.fail('transfer did not revert');
+        } catch (error) {
+            assert.include(error.message, 'Transfer to the zero address');
+        }
+    });
 });
