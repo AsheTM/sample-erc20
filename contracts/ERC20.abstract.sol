@@ -45,6 +45,8 @@ abstract contract AERC20 is IERC20 {
     }
 
     function transfer(address to, uint tokens) public override enoughBalance(msg.sender, tokens) returns(bool success) {
+        require(to != address(0), "Transfer to the zero address");
+
         balances[to] += tokens;
         balances[msg.sender] -= tokens;
         emit Transfer(msg.sender, to, tokens);
@@ -53,6 +55,7 @@ abstract contract AERC20 is IERC20 {
     }
 
     function transferFrom(address from, address to, uint tokens) external override enoughBalance(from, tokens) returns(bool success) {
+        require(to != address(0), "Transfer to the zero address");
         require(allowed[from][msg.sender] >= tokens);
 
         balances[from] -= tokens;
