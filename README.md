@@ -29,7 +29,7 @@ Sample of how to create a ERC20 token.
 
 ```bash
 #!/bin/bash
-npm run migrate:goerli
+npm run migrate:sepolia
 ```
 
 #### Tests
