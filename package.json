@@ -5,8 +5,8 @@
   "scripts": {
     "compile": "truffle compile",
     "migrate": "truffle migrate",
-    "migrate:goerli": "npm run migrate -- --network goerli",
-    "test:contract": "truffle test ./test/Token.spec.js --network goerli",
+    "migrate:sepolia": "npm run migrate -- --network sepolia",
+    "test:contract": "truffle test ./test/Token.spec.js --network sepolia",
     "ng": "ng",
     "start": "ng serve --port 4240",
     "start:dev": "npm run start -- --configuration=development",
