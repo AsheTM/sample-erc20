@@ -34,9 +34,7 @@ abstract contract AERC20 is IERC20 {
         return allowed[tokenOwner][spender];
     }
 
-    function approve(address spender, uint tokens) external override enoughBalance(msg.sender, tokens) returns(bool success) {
-        require(tokens > 0);
-
+    function approve(address spender, uint tokens) external override returns(bool success) {
         allowed[msg.sender][spender] = tokens;
         emit Approval(msg.sender, spender, tokens);
         success = true;
