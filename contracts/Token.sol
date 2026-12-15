@@ -5,7 +5,6 @@ import "./ERC20.abstract.sol";
 contract Token is AERC20 {
 
     uint public launchPadBalance;
-    address founder;
     
     event LaunchPad(address indexed to, uint tokens);
 
@@ -20,8 +19,7 @@ contract Token is AERC20 {
 
         require(restSupply > 0);
 
-        founder = msg.sender;
-        balances[founder] = _ownerBalance;
+        balances[msg.sender] = _ownerBalance;
         launchPadBalance = restSupply;
     }
 
