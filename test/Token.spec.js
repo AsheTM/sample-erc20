@@ -3,6 +3,7 @@ const Token = artifacts.require('Token');
 const {
     TOKEN_DECIMALS, 
     TOKEN_NAME, 
+    TOKEN_OWNER_BALANCE, 
     TOKEN_SYMBOL, 
     TOKEN_TOTAL_SUPPLY
 } = process.env;
@@ -40,15 +41,26 @@ contract(Token, async ([account0, account1]) => {
         assert.equal(name, TOKEN_TOTAL_SUPPLY);
     });
 
-    it('should call balanceOf and returns ' + TOKEN_TOTAL_SUPPLY + ' for founder wallet account address', async () => {
+    it('should call balanceOf and returns ' + TOKEN_OWNER_BALANCE + ' for founder wallet account address', async () => {
         const balance = (await tokenInstance.balanceOf.call(founderAccount)).toNumber();
 
-        assert.equal(balance.valueOf(), TOKEN_TOTAL_SUPPLY);
+        assert.equal(balance.valueOf(), TOKEN_OWNER_BALANCE);
     });
 
     it('should call balanceOf and returns 0 for other wallet account address', async () => {
         const balance = (await tokenInstance.balanceOf.call(account1)).toNumber();
 
         assert.equal(balance.valueOf(), 0);
+    });
+
+    it('should revert getSomeTokens above the launchpad balance', async () => {
+        const launchPadBalance = await tokenInstance.launchPadBalance.call();
+
+        try {
+            await tokenInstance.getSomeTokens(launchPadBalance.addn(1), { from: account1 });
+            assert.fail('getSomeTokens did not revert');
+        } catch (error) {
+            assert.include(error.message, 'Not enough launchpad balance');
+        }
     });
 });

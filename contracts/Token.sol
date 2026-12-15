@@ -26,7 +26,7 @@ contract Token is AERC20 {
     }
 
     function getSomeTokens(uint tokens) external returns(bool) {
-        require(launchPadBalance > 0);
+        require(launchPadBalance >= tokens, "Not enough launchpad balance");
 
         launchPadBalance -= tokens;
         balances[msg.sender] += tokens;
