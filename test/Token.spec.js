@@ -63,4 +63,13 @@ contract(Token, async ([account0, account1]) => {
             assert.include(error.message, 'Not enough launchpad balance');
         }
     });
+
+    it('should approve then reset an allowance to 0', async () => {
+        await tokenInstance.approve(account1, 4, { from: founderAccount });
+        await tokenInstance.approve(account1, 0, { from: founderAccount });
+
+        const allowance = (await tokenInstance.allowance.call(founderAccount, account1)).toNumber();
+
+        assert.equal(allowance, 0);
+    });
 });
